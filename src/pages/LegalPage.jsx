@@ -23,7 +23,7 @@ export default function LegalPage({ content }) {
             {t.langSwitch}
           </button>
         </div>
-        <span className="font-mono text-xs uppercase tracking-[0.25em] text-primary-dark">╱ monlavageadomicil</span>
+        <span className="font-mono text-xs uppercase tracking-[0.25em] text-primary-dark">╱ monlavageadomicile</span>
         <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-ink mt-4 mb-4 tracking-tight">{c.title}</h1>
         <p className="text-muted mb-12">{c.updated}</p>
         <div className="space-y-10">

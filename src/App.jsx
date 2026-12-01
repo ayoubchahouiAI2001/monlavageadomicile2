@@ -131,7 +131,7 @@ function Logo({ light = true, size = 'md' }) {
       </span>
       <span dir="ltr" className="flex flex-col leading-none">
         <span className={`font-display font-extrabold tracking-tight ${size === 'lg' ? 'text-xl' : 'text-[15px] sm:text-lg'} ${light ? 'text-white' : 'text-ink'}`}>
-          monlavage<span className="text-primary">adomicil</span>
+          monlavage<span className="text-primary">adomicile</span>
         </span>
         <span className={`font-mono text-[8px] uppercase tracking-[0.35em] mt-1 ${light ? 'text-white/45' : 'text-muted'}`}>auto detailing</span>
       </span>
@@ -475,7 +475,7 @@ function Welcome() {
           <div {...reveal(visible, 100)}>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary-dark">{w.eyebrow}</span>
             <h2 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-ink mt-3 leading-[1.02] tracking-tight" dir="ltr" style={{ textAlign: 'start' }}>
-              monlavage<span className="text-primary-dark">adomicil</span>
+              monlavage<span className="text-primary-dark">adomicile</span>
             </h2>
           </div>
           <div {...reveal(visible, 200)}>
