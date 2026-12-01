@@ -1,0 +1,517 @@
+import { createContext, useContext, useEffect, useState } from 'react'
+
+/* ----------------------------------------------------------------
+   Business constants — PLACEHOLDERS, replace with real values
+---------------------------------------------------------------- */
+export const BRAND = 'monlavageadomicil'
+export const DOMAIN = 'monlavageadomicil.com'
+export const PHONE_DISPLAY = '+212 6 00 00 00 00' // TODO: real number
+export const PHONE_TEL = '+212600000000' // TODO: real number
+export const WHATSAPP_URL = 'https://wa.me/212600000000' // TODO: real WhatsApp number
+export const EMAIL = 'contact@monlavageadomicil.com' // TODO: real email
+export const INSTAGRAM_URL = 'https://instagram.com/' // TODO: real Instagram
+export const FACEBOOK_URL = 'https://facebook.com/' // TODO: real Facebook
+
+/* ----------------------------------------------------------------
+   Copy — French (default) + Arabic (RTL)
+---------------------------------------------------------------- */
+const fr = {
+  topbar: { estimate: 'Demander un devis', hours: 'Lun – Dim · 8h – 20h' },
+  nav: [
+    { label: 'Accueil', href: '#accueil' },
+    { label: 'Nos services', href: '#services', dropdown: true },
+    { label: 'Pourquoi nous', href: '#pourquoi' },
+    { label: 'Abonnements', href: '#abonnements' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  cta: 'Demander un devis',
+  langSwitch: 'العربية',
+  menuOpen: 'Ouvrir le menu',
+  menuClose: 'Fermer le menu',
+  chat: 'Discutez avec nous',
+
+  hero: {
+    line1: 'Votre voiture,',
+    line2: 'notre projet.',
+    kicker: 'Laissez-nous appliquer notre formule.',
+    sub: 'Lavage, detailing et protection céramique à domicile. Nous venons chez vous avec l’eau, l’énergie et les produits pros :',
+    subStrong: ' vous n’avez qu’à nous donner les clés.',
+    whatsapp: 'WhatsApp',
+    scroll: 'Défiler',
+    alt: 'Voiture de sport noire rincée au jet haute pression',
+    badge: 'Casablanca · 7j/7 · À domicile',
+  },
+
+  welcome: {
+    eyebrow: 'Bienvenue chez',
+    k1: 'Votre adresse unique pour',
+    k2: 'tout l’entretien de votre voiture',
+    paras: [
+      'Notre équipe est recrutée et formée en interne aux techniques du detailing professionnel : lavage deux seaux, décontamination, polissage et protection céramique. Chaque intervention suit le même protocole, quel que soit le véhicule.',
+      'Pour nous, le detailing est un art. Redonner à une voiture son éclat d’origine, c’est un travail de précision qui demande du temps, de la patience et les bons produits.',
+      'Nous intervenons 7 jours sur 7, chez vous, au bureau ou dans votre résidence. Notre unité mobile est autonome en eau et en électricité : aucun branchement nécessaire.',
+    ],
+    sign: 'Le fondateur',
+    signRole: 'Fondateur & gérant',
+    alt: 'Berline argentée parfaitement lustrée',
+    years: 'Unité mobile',
+    yearsText: 'autonome en eau et en électricité',
+  },
+
+  services: {
+    spaced: 'Services automobiles',
+    h1: 'Tout le detailing,',
+    h2: 'devant chez vous.',
+    intro: 'Particuliers, entreprises et flottes : choisissez un service, nous vous envoyons un devis rapidement.',
+    quote: 'Devis pour ce service',
+    items: [
+      { title: 'Lavage extérieur', text: 'Prélavage, mousse active, lavage à la main deux seaux, jantes et séchage microfibre.', alt: 'Lavage à la main d’une voiture au jet' },
+      { title: 'Nettoyage intérieur', text: 'Aspiration complète, plastiques, vitres, cuirs et désinfection de l’habitacle.', alt: 'Intérieur cuir noir d’une voiture de luxe' },
+      { title: 'Detailing complet', text: 'Intérieur + extérieur, décontamination, cire de finition. Votre voiture comme neuve.', alt: 'Voiture de sport violette après detailing' },
+      { title: 'Polissage & lustrage', text: 'Correction des micro-rayures et hologrammes pour un vernis profond et miroir.', alt: 'Berline grise au vernis brillant' },
+      { title: 'Protection céramique', text: 'Revêtement hydrophobe qui protège la peinture des UV, de la poussière et de l’eau.', alt: 'Voiture sombre éclairée dans un garage' },
+      { title: 'Sièges & optiques', text: 'Shampoing injection-extraction des sièges et rénovation des phares ternis.', alt: 'Habitacle et tableau de bord propres' },
+    ],
+  },
+
+  features: {
+    eyebrow: '╱ Notre savoir-faire',
+    h1: 'Trois engagements.',
+    h2: 'Une seule exigence.',
+    cards: [
+      { eyebrow: '01 / Formules', heading: 'Des formules claires', sub: 'Du lavage express au detailing complet', text: 'Choisissez la formule adaptée à votre voiture et à votre budget. Tarif annoncé avant l’intervention, aucune surprise à la fin.' },
+      { eyebrow: '02 / Lavage', heading: 'Un lavage maîtrisé', sub: 'Mousse active, rinçage, brillance', text: 'Prélavage, mousse active, lavage à la main deux seaux et séchage microfibre. Une méthode qui protège votre vernis.' },
+      { eyebrow: '03 / Réservation', heading: 'Réservez en 30 secondes', sub: 'Chez vous ou au bureau', text: 'Choisissez le jour et l’adresse : domicile, parking de bureau ou résidence. Nous arrivons à l’heure, vous continuez votre journée.' },
+    ],
+    shuffler: [
+      { tag: 'Express', label: 'Lavage extérieur complet', meta: '45 min' },
+      { tag: 'Intérieur', label: 'Aspiration, sièges et plastiques', meta: '60 min' },
+      { tag: 'Premium', label: 'Intérieur + extérieur + cire', meta: '2 h' },
+    ],
+    wash: {
+      header: 'Lavage en cours',
+      today: 'aujourd’hui',
+      statuses: [
+        { text: 'Prélavage · décontamination', label: 'Étape 1', tone: 'primary' },
+        { text: 'Mousse active · 5 min de pose', label: 'Mousse', tone: 'accent' },
+        { text: 'Rinçage · séchage microfibre', label: 'Rinçage', tone: 'primary' },
+        { text: 'Finition · voiture brillante', label: 'Terminé', tone: 'emerald' },
+      ],
+    },
+    scheduler: {
+      week: 'Semaine 49 · Décembre',
+      tag: 'Réservation',
+      days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+      pick: 'Choisir un créneau',
+      confirmed: '✓ Lavage confirmé · 10h00',
+    },
+  },
+
+  why: {
+    eyebrow: 'Pourquoi',
+    h: 'nous choisir ?',
+    items: [
+      { title: 'Qualité premium', text: 'Produits professionnels pH neutre et microfibres haut de gamme.' },
+      { title: 'Service fiable', text: 'Un créneau confirmé est un créneau respecté, prévenu dès le départ.' },
+      { title: 'Entreprise sérieuse', text: 'Équipe formée et identifiée à chaque intervention.' },
+      { title: 'Devis gratuit', text: 'Prix annoncé avant de venir, sans frais cachés ni surprise.' },
+      { title: 'Réservation en ligne', text: 'Formulaire ou WhatsApp : réservez en moins d’une minute.' },
+      { title: 'Offres exclusives', text: 'Abonnements et tarifs préférentiels pour nos clients fidèles.' },
+    ],
+  },
+
+  pillars: {
+    eyebrow: '╱ En chiffres',
+    h1: 'Les chiffres derrière',
+    h2: 'la brillance.',
+    intro: 'Trois engagements simples, tenus à chaque rendez-vous.',
+    items: [
+      { n: '01', title: 'Disponibilité', target: 7, suffix: '/7', label: 'jours sur sept', desc: 'Semaine, week-end ou jours fériés : nous intervenons quand cela vous arrange.' },
+      { n: '02', title: 'Mobilité', target: 100, suffix: '%', label: 'à domicile', desc: 'Nous venons à vous avec tout le matériel. Vous ne perdez pas de temps en station de lavage.' },
+      { n: '03', title: 'Rapidité', target: 45, suffix: 'min', label: 'formule express', desc: 'Un lavage extérieur complet en environ 45 minutes, pendant que vous êtes au travail ou à la maison.' },
+    ],
+  },
+
+  protocol: {
+    eyebrow: '╱ Comment ça marche',
+    h1: 'Trois étapes.',
+    h2: 'Zéro déplacement.',
+    badge: 'Notre formule',
+    stepWord: 'Étape',
+    steps: [
+      { num: '01', title: 'Réservation', tagline: 'Un message suffit.', text: 'Envoyez-nous votre adresse, votre véhicule et votre créneau par WhatsApp ou via le formulaire. Nous confirmons le tarif avant de venir.', alt: 'Smartphone pour réserver un lavage', meta: 'Étape 1 / Réserver' },
+      { num: '02', title: 'Lavage sur place', tagline: 'Nous venons à vous.', text: 'Notre équipe arrive équipée : eau, mousse, aspirateur, produits professionnels. Le lavage se fait devant chez vous, en respectant votre espace.', alt: 'Lavage à la main d’une voiture couverte de mousse', meta: 'Étape 2 / Laver' },
+      { num: '03', title: 'Contrôle & remise', tagline: 'Brillante, garantie.', text: 'Nous vérifions chaque détail avec vous avant de partir. Un point vous déplaît ? Nous le reprenons sur-le-champ.', alt: 'SUV noir brillant garé devant un garage', meta: 'Étape 3 / Livrer' },
+    ],
+  },
+
+  gear: {
+    eyebrow: 'Notre équipement',
+    items: ['Réservoir d’eau autonome', 'Groupe électrogène silencieux', 'Nettoyeur vapeur', 'Shampoing pH neutre', 'Microfibres premium', 'Cire & céramique', 'Injecteur-extracteur', 'Polisseuse orbitale'],
+  },
+
+  offers: {
+    tag: 'Nouveau',
+    h1: 'Des formules',
+    h2: 'à l’année.',
+    onQuote: 'Sur devis',
+    cta: 'En savoir plus',
+    items: [
+      { title: 'Abonnement mensuel', lines: ['2 lavages extérieurs par mois', '1 nettoyage intérieur', 'Priorité de réservation', 'Tarif préférentiel'] },
+      { title: 'Entreprises & flottes', lines: ['Véhicules de société', 'Lavage sur votre parking', 'Planning sur mesure', 'Facturation mensuelle'] },
+    ],
+    shop: {
+      h: 'Boutique en ligne',
+      soon: 'Bientôt',
+      text: 'Nos produits d’entretien arrivent bientôt. Inscrivez-vous pour être prévenu.',
+      placeholder: 'Votre e-mail',
+      button: 'M’avertir',
+      done: '✓ Merci, nous vous préviendrons.',
+    },
+  },
+
+  emergency: {
+    h1: 'Besoin d’un lavage',
+    h2: 'aujourd’hui ?',
+    text: 'Service disponible 7j/7, même le week-end et les jours fériés. Appelez-nous, nous trouvons un créneau.',
+    call: 'Appeler maintenant',
+    alt: 'Voiture phares allumés sur une route dans le brouillard',
+  },
+
+  contact: {
+    eyebrow: '╱ Contact',
+    h1: 'Demandez',
+    h2: 'votre devis.',
+    intro: 'Remplissez le formulaire : nous vous recontactons rapidement pour confirmer le tarif et le créneau.',
+    call: 'Appelez-nous',
+    write: 'Écrivez-nous',
+    wa: 'WhatsApp',
+    waText: 'Réponse rapide',
+    zone: 'Zone d’intervention',
+    zoneText: 'Casablanca & environs',
+    hours: 'Horaires',
+    hoursText: 'Lun – Dim · 8h – 20h',
+    fields: {
+      first: 'Prénom',
+      last: 'Nom',
+      email: 'E-mail',
+      phone: 'Téléphone / WhatsApp',
+      make: 'Marque',
+      model: 'Modèle',
+      service: 'Service souhaité',
+      area: 'Quartier / adresse',
+      message: 'Message',
+    },
+    choose: 'Choisir un service',
+    placeholder: 'Jour et créneau préférés, précisions sur l’état du véhicule…',
+    upload: 'Ajoutez des photos de votre voiture',
+    uploadHint: 'Cliquez ou glissez vos fichiers ici (5 photos max)',
+    safe: 'Vos informations sont en sécurité',
+    send: 'Envoyer la demande',
+    sending: 'Envoi…',
+    thanks: 'Demande envoyée avec succès',
+    thanksText: 'Merci ! Nous vous contactons très vite pour confirmer votre devis.',
+    again: 'Nouvelle demande',
+  },
+
+  quote: {
+    title: 'Demander un devis',
+    sub: 'Remplissez le formulaire, nous vous répondons rapidement.',
+    close: 'Fermer',
+  },
+
+  footer: {
+    aboutTitle: 'À propos',
+    about: 'Lavage et detailing automobile à domicile. Notre unité mobile, autonome en eau et en électricité, vient à vous 7 jours sur 7 : extérieur, intérieur, polissage et protection céramique.',
+    services: 'Services',
+    quick: 'Liens rapides',
+    contact: 'Contact',
+    orForm: 'Ou remplissez le formulaire pour',
+    orFormCta: 'demander un devis',
+    links: [
+      { label: 'Pourquoi nous', href: '#pourquoi' },
+      { label: 'Comment ça marche', href: '#processus' },
+      { label: 'Abonnements', href: '#abonnements' },
+      { label: 'Contact', href: '#contact' },
+    ],
+    city: 'Casablanca, Maroc',
+    status: 'Équipes disponibles · Réservations ouvertes',
+    privacy: 'Confidentialité',
+    terms: 'Conditions',
+    rights: 'Tous droits réservés.',
+    back: '← Retour à l’accueil',
+    top: 'Haut de page',
+  },
+}
+
+const ar = {
+  topbar: { estimate: 'اطلب عرض سعر', hours: 'الإثنين – الأحد · 8:00 – 20:00' },
+  nav: [
+    { label: 'الرئيسية', href: '#accueil' },
+    { label: 'خدماتنا', href: '#services', dropdown: true },
+    { label: 'لماذا نحن', href: '#pourquoi' },
+    { label: 'الاشتراكات', href: '#abonnements' },
+    { label: 'اتصل بنا', href: '#contact' },
+  ],
+  cta: 'اطلب عرض سعر',
+  langSwitch: 'Français',
+  menuOpen: 'فتح القائمة',
+  menuClose: 'إغلاق القائمة',
+  chat: 'تحدث معنا',
+
+  hero: {
+    line1: 'سيارتك،',
+    line2: 'مشروعنا.',
+    kicker: 'دعنا نطبّق وصفتنا الخاصة.',
+    sub: 'غسيل وتلميع وحماية سيراميك للسيارات في منزلك. نأتي إليك بالماء والطاقة والمنتجات الاحترافية:',
+    subStrong: ' كل ما عليك هو أن تعطينا المفاتيح.',
+    whatsapp: 'واتساب',
+    scroll: 'مرّر',
+    alt: 'سيارة رياضية سوداء تُشطف بالماء عالي الضغط',
+    badge: 'الدار البيضاء · 7/7 · في منزلك',
+  },
+
+  welcome: {
+    eyebrow: 'مرحبًا بكم في',
+    k1: 'وجهتك الوحيدة',
+    k2: 'لكل ما تحتاجه سيارتك',
+    paras: [
+      'نختار فريقنا ونكوّنه داخليًا على تقنيات التلميع الاحترافي: الغسيل بطريقة الدلوين، إزالة الشوائب، الصقل والحماية بالسيراميك. كل خدمة تتبع نفس البروتوكول مهما كانت السيارة.',
+      'بالنسبة لنا، العناية بالسيارات فنّ. إعادة اللمعان الأصلي لسيارة عمل دقيق يتطلب الوقت والصبر والمنتجات المناسبة.',
+      'نعمل 7 أيام في الأسبوع، في منزلك أو مكتبك أو إقامتك. وحدتنا المتنقلة مستقلة بالماء والكهرباء: لا حاجة لأي توصيل.',
+    ],
+    sign: 'المؤسس',
+    signRole: 'المؤسس والمسيّر',
+    alt: 'سيارة سيدان فضية لامعة تمامًا',
+    years: 'وحدة متنقلة',
+    yearsText: 'مستقلة بالماء والكهرباء',
+  },
+
+  services: {
+    spaced: 'خدمات السيارات',
+    h1: 'كل خدمات التلميع،',
+    h2: 'أمام باب منزلك.',
+    intro: 'أفراد، شركات وأساطيل: اختر خدمة وسنرسل لك عرض السعر بسرعة.',
+    quote: 'عرض سعر لهذه الخدمة',
+    items: [
+      { title: 'غسيل خارجي', text: 'غسيل أولي، رغوة نشطة، غسيل يدوي بطريقة الدلوين، الجنوط وتجفيف بالمايكروفايبر.', alt: 'غسيل يدوي لسيارة بالماء' },
+      { title: 'تنظيف داخلي', text: 'شفط كامل، البلاستيك، الزجاج، الجلد وتعقيم المقصورة.', alt: 'مقصورة جلدية سوداء لسيارة فاخرة' },
+      { title: 'تلميع شامل', text: 'داخلي + خارجي، إزالة الشوائب وشمع نهائي. سيارتك كأنها جديدة.', alt: 'سيارة رياضية بنفسجية بعد التلميع' },
+      { title: 'صقل الطلاء', text: 'إزالة الخدوش الدقيقة والهالات للحصول على طلاء عميق كالمرآة.', alt: 'سيارة سيدان رمادية بطلاء لامع' },
+      { title: 'حماية سيراميك', text: 'طبقة طاردة للماء تحمي الطلاء من الأشعة فوق البنفسجية والغبار والماء.', alt: 'سيارة داكنة مضاءة داخل مرآب' },
+      { title: 'المقاعد والمصابيح', text: 'تنظيف المقاعد بالحقن والشفط وتجديد المصابيح الأمامية الباهتة.', alt: 'مقصورة ولوحة قيادة نظيفة' },
+    ],
+  },
+
+  features: {
+    eyebrow: '╱ خبرتنا',
+    h1: 'ثلاثة التزامات.',
+    h2: 'ومعيار واحد.',
+    cards: [
+      { eyebrow: '01 / الباقات', heading: 'باقات واضحة', sub: 'من الغسيل السريع إلى التلميع الكامل', text: 'اختر الباقة المناسبة لسيارتك وميزانيتك. السعر محدد قبل البدء، بلا مفاجآت في النهاية.' },
+      { eyebrow: '02 / الغسيل', heading: 'غسيل باحترافية', sub: 'رغوة نشطة، شطف، لمعان', text: 'غسيل أولي، رغوة نشطة، غسيل يدوي بطريقة الدلوين وتجفيف بالمايكروفايبر. طريقة تحافظ على طلاء سيارتك.' },
+      { eyebrow: '03 / الحجز', heading: 'احجز في 30 ثانية', sub: 'في المنزل أو في العمل', text: 'اختر اليوم والعنوان: المنزل، موقف المكتب أو الإقامة. نصل في الموعد، وتواصل أنت يومك.' },
+    ],
+    shuffler: [
+      { tag: 'سريع', label: 'غسيل خارجي كامل', meta: '45 د' },
+      { tag: 'داخلي', label: 'شفط، مقاعد وبلاستيك', meta: '60 د' },
+      { tag: 'بريميوم', label: 'داخلي + خارجي + شمع', meta: '2 س' },
+    ],
+    wash: {
+      header: 'الغسيل جارٍ',
+      today: 'اليوم',
+      statuses: [
+        { text: 'غسيل أولي · إزالة الأوساخ', label: 'المرحلة 1', tone: 'primary' },
+        { text: 'رغوة نشطة · 5 دقائق', label: 'رغوة', tone: 'accent' },
+        { text: 'شطف · تجفيف بالمايكروفايبر', label: 'شطف', tone: 'primary' },
+        { text: 'اللمسة الأخيرة · سيارة لامعة', label: 'انتهى', tone: 'emerald' },
+      ],
+    },
+    scheduler: {
+      week: 'الأسبوع 49 · دجنبر',
+      tag: 'حجز',
+      days: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
+      pick: 'اختر موعدًا',
+      confirmed: '✓ تم تأكيد الغسيل · 10:00',
+    },
+  },
+
+  why: {
+    eyebrow: 'لماذا',
+    h: 'تختارنا؟',
+    items: [
+      { title: 'جودة عالية', text: 'منتجات احترافية متعادلة الحموضة ومايكروفايبر من أعلى جودة.' },
+      { title: 'خدمة موثوقة', text: 'الموعد المؤكد موعد محترم، ونخبرك بمجرد انطلاقنا.' },
+      { title: 'شركة جادة', text: 'فريق مكوَّن ومعرَّف في كل خدمة.' },
+      { title: 'عرض سعر مجاني', text: 'السعر محدد قبل الحضور، بلا رسوم خفية ولا مفاجآت.' },
+      { title: 'حجز عبر الإنترنت', text: 'الاستمارة أو واتساب: احجز في أقل من دقيقة.' },
+      { title: 'عروض حصرية', text: 'اشتراكات وأسعار تفضيلية لزبنائنا الأوفياء.' },
+    ],
+  },
+
+  pillars: {
+    eyebrow: '╱ بالأرقام',
+    h1: 'الأرقام وراء',
+    h2: 'اللمعان.',
+    intro: 'ثلاثة التزامات بسيطة نحترمها في كل موعد.',
+    items: [
+      { n: '01', title: 'التوفر', target: 7, suffix: '/7', label: 'أيام في الأسبوع', desc: 'أيام الأسبوع أو العطل: نأتي إليك في الوقت الذي يناسبك.' },
+      { n: '02', title: 'التنقل', target: 100, suffix: '%', label: 'في منزلك', desc: 'نأتي إليك بكل المعدات. لا وقت ضائع في محطات الغسيل.' },
+      { n: '03', title: 'السرعة', target: 45, suffix: 'د', label: 'الباقة السريعة', desc: 'غسيل خارجي كامل في حوالي 45 دقيقة، وأنت في العمل أو في البيت.' },
+    ],
+  },
+
+  protocol: {
+    eyebrow: '╱ كيف نعمل',
+    h1: 'ثلاث خطوات.',
+    h2: 'بدون أي تنقل.',
+    badge: 'وصفتنا',
+    stepWord: 'الخطوة',
+    steps: [
+      { num: '01', title: 'الحجز', tagline: 'رسالة واحدة تكفي.', text: 'أرسل لنا عنوانك ونوع سيارتك والموعد عبر واتساب أو الاستمارة. نؤكد لك السعر قبل الحضور.', alt: 'هاتف ذكي لحجز الغسيل', meta: 'الخطوة 1 / احجز' },
+      { num: '02', title: 'الغسيل في عين المكان', tagline: 'نحن نأتي إليك.', text: 'يصل فريقنا مجهزًا بالكامل: ماء، رغوة، مكنسة ومنتجات احترافية. يتم الغسيل أمام منزلك مع احترام مساحتك.', alt: 'غسيل يدوي لسيارة مغطاة بالرغوة', meta: 'الخطوة 2 / اغسل' },
+      { num: '03', title: 'المراجعة والتسليم', tagline: 'لامعة ومضمونة.', text: 'نراجع كل التفاصيل معك قبل المغادرة. إن لم يعجبك شيء، نعيده في الحال.', alt: 'سيارة دفع رباعي سوداء لامعة أمام مرآب', meta: 'الخطوة 3 / سلّم' },
+    ],
+  },
+
+  gear: {
+    eyebrow: 'معداتنا',
+    items: ['خزان ماء مستقل', 'مولد كهربائي صامت', 'جهاز تنظيف بالبخار', 'شامبو متعادل الحموضة', 'مايكروفايبر عالي الجودة', 'شمع وسيراميك', 'جهاز حقن وشفط', 'آلة تلميع مدارية'],
+  },
+
+  offers: {
+    tag: 'جديد',
+    h1: 'باقات',
+    h2: 'على مدار السنة.',
+    onQuote: 'حسب الطلب',
+    cta: 'اعرف المزيد',
+    items: [
+      { title: 'اشتراك شهري', lines: ['غسلتان خارجيتان في الشهر', 'تنظيف داخلي واحد', 'أولوية في الحجز', 'سعر تفضيلي'] },
+      { title: 'الشركات والأساطيل', lines: ['سيارات الشركات', 'الغسيل في موقفكم', 'جدول حسب الطلب', 'فوترة شهرية'] },
+    ],
+    shop: {
+      h: 'المتجر الإلكتروني',
+      soon: 'قريبًا',
+      text: 'منتجات العناية الخاصة بنا قادمة قريبًا. سجّل ليصلك الخبر.',
+      placeholder: 'بريدك الإلكتروني',
+      button: 'أخبرني',
+      done: '✓ شكرًا، سنخبرك.',
+    },
+  },
+
+  emergency: {
+    h1: 'تحتاج غسلة',
+    h2: 'اليوم؟',
+    text: 'الخدمة متوفرة 7 أيام في الأسبوع، حتى في نهاية الأسبوع والعطل. اتصل بنا وسنجد لك موعدًا.',
+    call: 'اتصل الآن',
+    alt: 'سيارة بأضواء مشتعلة على طريق ضبابي',
+  },
+
+  contact: {
+    eyebrow: '╱ اتصل بنا',
+    h1: 'اطلب',
+    h2: 'عرض السعر.',
+    intro: 'املأ الاستمارة: سنتصل بك بسرعة لتأكيد السعر والموعد.',
+    call: 'اتصل بنا',
+    write: 'راسلنا',
+    wa: 'واتساب',
+    waText: 'رد سريع',
+    zone: 'منطقة العمل',
+    zoneText: 'الدار البيضاء وضواحيها',
+    hours: 'أوقات العمل',
+    hoursText: 'الإثنين – الأحد · 8:00 – 20:00',
+    fields: {
+      first: 'الاسم الشخصي',
+      last: 'الاسم العائلي',
+      email: 'البريد الإلكتروني',
+      phone: 'الهاتف / واتساب',
+      make: 'العلامة',
+      model: 'الطراز',
+      service: 'الخدمة المطلوبة',
+      area: 'الحي / العنوان',
+      message: 'رسالتك',
+    },
+    choose: 'اختر خدمة',
+    placeholder: 'اليوم والوقت المفضلان، ملاحظات حول حالة السيارة…',
+    upload: 'أضف صورًا لسيارتك',
+    uploadHint: 'انقر أو اسحب الملفات هنا (5 صور كحد أقصى)',
+    safe: 'معلوماتك في أمان',
+    send: 'إرسال الطلب',
+    sending: 'جارٍ الإرسال…',
+    thanks: 'تم إرسال طلبك بنجاح',
+    thanksText: 'شكرًا! سنتصل بك قريبًا جدًا لتأكيد عرض السعر.',
+    again: 'طلب جديد',
+  },
+
+  quote: {
+    title: 'اطلب عرض سعر',
+    sub: 'املأ الاستمارة وسنرد عليك بسرعة.',
+    close: 'إغلاق',
+  },
+
+  footer: {
+    aboutTitle: 'من نحن',
+    about: 'غسيل وتلميع السيارات في منزلك. وحدتنا المتنقلة، المستقلة بالماء والكهرباء، تأتي إليك 7 أيام في الأسبوع: خارجي، داخلي، صقل وحماية سيراميك.',
+    services: 'الخدمات',
+    quick: 'روابط سريعة',
+    contact: 'اتصل بنا',
+    orForm: 'أو املأ الاستمارة',
+    orFormCta: 'لطلب عرض سعر',
+    links: [
+      { label: 'لماذا نحن', href: '#pourquoi' },
+      { label: 'كيف نعمل', href: '#processus' },
+      { label: 'الاشتراكات', href: '#abonnements' },
+      { label: 'اتصل بنا', href: '#contact' },
+    ],
+    city: 'الدار البيضاء، المغرب',
+    status: 'الفرق متاحة · الحجز مفتوح',
+    privacy: 'الخصوصية',
+    terms: 'الشروط',
+    rights: 'جميع الحقوق محفوظة.',
+    back: '→ العودة إلى الرئيسية',
+    top: 'أعلى الصفحة',
+  },
+}
+
+const DICTS = { fr, ar }
+
+/* ----------------------------------------------------------------
+   Provider
+---------------------------------------------------------------- */
+const LangContext = createContext(null)
+
+function readStoredLang() {
+  try {
+    const v = localStorage.getItem('mlad-lang')
+    return v === 'ar' || v === 'fr' ? v : 'fr'
+  } catch {
+    return 'fr'
+  }
+}
+
+export function LangProvider({ children }) {
+  const [lang, setLang] = useState(readStoredLang)
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.lang = lang
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr'
+    try {
+      localStorage.setItem('mlad-lang', lang)
+    } catch {
+      /* storage unavailable — fine */
+    }
+  }, [lang])
+
+  const toggle = () => setLang((l) => (l === 'fr' ? 'ar' : 'fr'))
+
+  return (
+    <LangContext.Provider value={{ lang, setLang, toggle, t: DICTS[lang], rtl: lang === 'ar' }}>
+      {children}
+    </LangContext.Provider>
+  )
+}
+
+export function useLang() {
+  return useContext(LangContext)
+}
