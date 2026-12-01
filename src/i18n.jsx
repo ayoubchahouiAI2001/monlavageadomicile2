@@ -34,7 +34,7 @@ const fr = {
     line1: 'Votre voiture,',
     line2: 'notre projet.',
     kicker: 'Laissez-nous appliquer notre formule.',
-    sub: 'Lavage, detailing et protection céramique à domicile. Nous venons chez vous avec l’eau, l’énergie et les produits pros :',
+    sub: 'Lavage complet à 150 DH, detailing à 300 DH, directement chez vous. Nous venons avec l’eau, l’énergie et les produits pros :',
     subStrong: ' vous n’avez qu’à nous donner les clés.',
     whatsapp: 'WhatsApp',
     scroll: 'Défiler',
@@ -47,7 +47,7 @@ const fr = {
     k1: 'Votre adresse unique pour',
     k2: 'tout l’entretien de votre voiture',
     paras: [
-      'Notre équipe est recrutée et formée en interne aux techniques du detailing professionnel : lavage deux seaux, décontamination, polissage et protection céramique. Chaque intervention suit le même protocole, quel que soit le véhicule.',
+      'Notre équipe est recrutée et formée en interne aux techniques du detailing professionnel : lavage à la main deux seaux, décontamination, nettoyage intérieur en profondeur et finition brillante. Chaque intervention suit le même protocole, quel que soit le véhicule.',
       'Pour nous, le detailing est un art. Redonner à une voiture son éclat d’origine, c’est un travail de précision qui demande du temps, de la patience et les bons produits.',
       'Nous intervenons 7 jours sur 7, chez vous, au bureau ou dans votre résidence. Notre unité mobile est autonome en eau et en électricité : aucun branchement nécessaire.',
     ],
@@ -59,18 +59,28 @@ const fr = {
   },
 
   services: {
-    spaced: 'Services automobiles',
-    h1: 'Tout le detailing,',
-    h2: 'devant chez vous.',
-    intro: 'Particuliers, entreprises et flottes : choisissez un service, nous vous envoyons un devis rapidement.',
-    quote: 'Devis pour ce service',
+    spaced: 'Nos formules',
+    h1: 'Deux formules,',
+    h2: 'des prix clairs.',
+    intro: 'Un prix fixe, annoncé à l’avance. Nous venons chez vous avec tout le matériel.',
+    quote: 'Réserver cette formule',
+    currency: 'DH',
+    popular: 'Le plus complet',
     items: [
-      { title: 'Lavage extérieur', text: 'Prélavage, mousse active, lavage à la main deux seaux, jantes et séchage microfibre.', alt: 'Lavage à la main d’une voiture au jet' },
-      { title: 'Nettoyage intérieur', text: 'Aspiration complète, plastiques, vitres, cuirs et désinfection de l’habitacle.', alt: 'Intérieur cuir noir d’une voiture de luxe' },
-      { title: 'Detailing complet', text: 'Intérieur + extérieur, décontamination, cire de finition. Votre voiture comme neuve.', alt: 'Voiture de sport violette après detailing' },
-      { title: 'Polissage & lustrage', text: 'Correction des micro-rayures et hologrammes pour un vernis profond et miroir.', alt: 'Berline grise au vernis brillant' },
-      { title: 'Protection céramique', text: 'Revêtement hydrophobe qui protège la peinture des UV, de la poussière et de l’eau.', alt: 'Voiture sombre éclairée dans un garage' },
-      { title: 'Sièges & optiques', text: 'Shampoing injection-extraction des sièges et rénovation des phares ternis.', alt: 'Habitacle et tableau de bord propres' },
+      {
+        title: 'Lavage complet',
+        price: 150,
+        text: 'Intérieur et extérieur : votre voiture propre de A à Z, sans bouger de chez vous.',
+        includes: ['Prélavage et mousse active', 'Lavage à la main, jantes et pneus', 'Séchage microfibre sans rayures', 'Aspiration complète de l’habitacle', 'Tableau de bord, plastiques et vitres'],
+        alt: 'Lavage à la main d’une voiture au jet',
+      },
+      {
+        title: 'Detailing',
+        price: 300,
+        text: 'Le lavage complet, plus un nettoyage en profondeur pour une voiture comme neuve.',
+        includes: ['Tout le lavage complet', 'Shampoing des sièges et moquettes', 'Nettoyage en profondeur des plastiques et recoins', 'Décontamination des jantes', 'Finition brillante et désodorisation'],
+        alt: 'Voiture de sport violette après detailing',
+      },
     ],
   },
 
@@ -79,14 +89,14 @@ const fr = {
     h1: 'Trois engagements.',
     h2: 'Une seule exigence.',
     cards: [
-      { eyebrow: '01 / Formules', heading: 'Des formules claires', sub: 'Du lavage express au detailing complet', text: 'Choisissez la formule adaptée à votre voiture et à votre budget. Tarif annoncé avant l’intervention, aucune surprise à la fin.' },
+      { eyebrow: '01 / Formules', heading: 'Des formules claires', sub: 'Deux formules, deux prix fixes', text: 'Lavage complet à 150 DH ou detailing à 300 DH. Le prix est annoncé avant l’intervention, aucune surprise à la fin.' },
       { eyebrow: '02 / Lavage', heading: 'Un lavage maîtrisé', sub: 'Mousse active, rinçage, brillance', text: 'Prélavage, mousse active, lavage à la main deux seaux et séchage microfibre. Une méthode qui protège votre vernis.' },
       { eyebrow: '03 / Réservation', heading: 'Réservez en 30 secondes', sub: 'Chez vous ou au bureau', text: 'Choisissez le jour et l’adresse : domicile, parking de bureau ou résidence. Nous arrivons à l’heure, vous continuez votre journée.' },
     ],
     shuffler: [
-      { tag: 'Express', label: 'Lavage extérieur complet', meta: '45 min' },
-      { tag: 'Intérieur', label: 'Aspiration, sièges et plastiques', meta: '60 min' },
-      { tag: 'Premium', label: 'Intérieur + extérieur + cire', meta: '2 h' },
+      { tag: 'Lavage complet', label: 'Intérieur + extérieur', meta: '150 DH' },
+      { tag: 'Detailing', label: 'Nettoyage en profondeur + finition', meta: '300 DH' },
+      { tag: '7j/7', label: 'Chez vous ou au bureau', meta: 'À domicile' },
     ],
     wash: {
       header: 'Lavage en cours',
@@ -128,7 +138,7 @@ const fr = {
     items: [
       { n: '01', title: 'Disponibilité', target: 7, suffix: '/7', label: 'jours sur sept', desc: 'Semaine, week-end ou jours fériés : nous intervenons quand cela vous arrange.' },
       { n: '02', title: 'Mobilité', target: 100, suffix: '%', label: 'à domicile', desc: 'Nous venons à vous avec tout le matériel. Vous ne perdez pas de temps en station de lavage.' },
-      { n: '03', title: 'Rapidité', target: 45, suffix: 'min', label: 'formule express', desc: 'Un lavage extérieur complet en environ 45 minutes, pendant que vous êtes au travail ou à la maison.' },
+      { n: '03', title: 'Prix fixe', target: 150, suffix: 'DH', label: 'lavage complet', desc: 'Intérieur et extérieur, chez vous, pour un prix connu à l’avance. Detailing à 300 DH.' },
     ],
   },
 
@@ -147,7 +157,7 @@ const fr = {
 
   gear: {
     eyebrow: 'Notre équipement',
-    items: ['Réservoir d’eau autonome', 'Groupe électrogène silencieux', 'Nettoyeur vapeur', 'Shampoing pH neutre', 'Microfibres premium', 'Cire & céramique', 'Injecteur-extracteur', 'Polisseuse orbitale'],
+    items: ['Réservoir d’eau autonome', 'Groupe électrogène silencieux', 'Nettoyeur vapeur', 'Shampoing pH neutre', 'Microfibres premium', 'Cire de finition', 'Injecteur-extracteur', 'Aspirateur professionnel'],
   },
 
   offers: {
@@ -157,7 +167,7 @@ const fr = {
     onQuote: 'Sur devis',
     cta: 'En savoir plus',
     items: [
-      { title: 'Abonnement mensuel', lines: ['2 lavages extérieurs par mois', '1 nettoyage intérieur', 'Priorité de réservation', 'Tarif préférentiel'] },
+      { title: 'Abonnement mensuel', lines: ['Lavages complets réguliers', 'Jour et heure fixes', 'Priorité de réservation', 'Tarif préférentiel'] },
       { title: 'Entreprises & flottes', lines: ['Véhicules de société', 'Lavage sur votre parking', 'Planning sur mesure', 'Facturation mensuelle'] },
     ],
     shop: {
@@ -222,7 +232,7 @@ const fr = {
 
   footer: {
     aboutTitle: 'À propos',
-    about: 'Lavage et detailing automobile à domicile. Notre unité mobile, autonome en eau et en électricité, vient à vous 7 jours sur 7 : extérieur, intérieur, polissage et protection céramique.',
+    about: 'Lavage et detailing automobile à domicile. Notre unité mobile, autonome en eau et en électricité, vient à vous 7 jours sur 7 : lavage complet à 150 DH et detailing à 300 DH.',
     services: 'Services',
     quick: 'Liens rapides',
     contact: 'Contact',
@@ -263,7 +273,7 @@ const ar = {
     line1: 'سيارتك،',
     line2: 'مشروعنا.',
     kicker: 'دعنا نطبّق وصفتنا الخاصة.',
-    sub: 'غسيل وتلميع وحماية سيراميك للسيارات في منزلك. نأتي إليك بالماء والطاقة والمنتجات الاحترافية:',
+    sub: 'غسيل كامل بـ 150 درهم وتلميع شامل بـ 300 درهم، في منزلك. نأتي إليك بالماء والطاقة والمنتجات الاحترافية:',
     subStrong: ' كل ما عليك هو أن تعطينا المفاتيح.',
     whatsapp: 'واتساب',
     scroll: 'مرّر',
@@ -276,7 +286,7 @@ const ar = {
     k1: 'وجهتك الوحيدة',
     k2: 'لكل ما تحتاجه سيارتك',
     paras: [
-      'نختار فريقنا ونكوّنه داخليًا على تقنيات التلميع الاحترافي: الغسيل بطريقة الدلوين، إزالة الشوائب، الصقل والحماية بالسيراميك. كل خدمة تتبع نفس البروتوكول مهما كانت السيارة.',
+      'نختار فريقنا ونكوّنه داخليًا على تقنيات التلميع الاحترافي: الغسيل اليدوي بطريقة الدلوين، إزالة الشوائب، التنظيف الداخلي العميق واللمسة النهائية اللامعة. كل خدمة تتبع نفس البروتوكول مهما كانت السيارة.',
       'بالنسبة لنا، العناية بالسيارات فنّ. إعادة اللمعان الأصلي لسيارة عمل دقيق يتطلب الوقت والصبر والمنتجات المناسبة.',
       'نعمل 7 أيام في الأسبوع، في منزلك أو مكتبك أو إقامتك. وحدتنا المتنقلة مستقلة بالماء والكهرباء: لا حاجة لأي توصيل.',
     ],
@@ -288,18 +298,28 @@ const ar = {
   },
 
   services: {
-    spaced: 'خدمات السيارات',
-    h1: 'كل خدمات التلميع،',
-    h2: 'أمام باب منزلك.',
-    intro: 'أفراد، شركات وأساطيل: اختر خدمة وسنرسل لك عرض السعر بسرعة.',
-    quote: 'عرض سعر لهذه الخدمة',
+    spaced: 'باقاتنا',
+    h1: 'باقتان،',
+    h2: 'وأسعار واضحة.',
+    intro: 'سعر ثابت ومعروف مسبقًا. نأتي إليك بكل المعدات.',
+    quote: 'احجز هذه الباقة',
+    currency: 'درهم',
+    popular: 'الأكثر شمولًا',
     items: [
-      { title: 'غسيل خارجي', text: 'غسيل أولي، رغوة نشطة، غسيل يدوي بطريقة الدلوين، الجنوط وتجفيف بالمايكروفايبر.', alt: 'غسيل يدوي لسيارة بالماء' },
-      { title: 'تنظيف داخلي', text: 'شفط كامل، البلاستيك، الزجاج، الجلد وتعقيم المقصورة.', alt: 'مقصورة جلدية سوداء لسيارة فاخرة' },
-      { title: 'تلميع شامل', text: 'داخلي + خارجي، إزالة الشوائب وشمع نهائي. سيارتك كأنها جديدة.', alt: 'سيارة رياضية بنفسجية بعد التلميع' },
-      { title: 'صقل الطلاء', text: 'إزالة الخدوش الدقيقة والهالات للحصول على طلاء عميق كالمرآة.', alt: 'سيارة سيدان رمادية بطلاء لامع' },
-      { title: 'حماية سيراميك', text: 'طبقة طاردة للماء تحمي الطلاء من الأشعة فوق البنفسجية والغبار والماء.', alt: 'سيارة داكنة مضاءة داخل مرآب' },
-      { title: 'المقاعد والمصابيح', text: 'تنظيف المقاعد بالحقن والشفط وتجديد المصابيح الأمامية الباهتة.', alt: 'مقصورة ولوحة قيادة نظيفة' },
+      {
+        title: 'غسيل كامل',
+        price: 150,
+        text: 'داخل وخارج السيارة: سيارتك نظيفة بالكامل دون أن تتحرك من منزلك.',
+        includes: ['غسيل أولي ورغوة نشطة', 'غسيل يدوي، الجنوط والإطارات', 'تجفيف بالمايكروفايبر بدون خدوش', 'شفط كامل للمقصورة', 'لوحة القيادة، البلاستيك والزجاج'],
+        alt: 'غسيل يدوي لسيارة بالماء',
+      },
+      {
+        title: 'تلميع شامل',
+        price: 300,
+        text: 'الغسيل الكامل، مع تنظيف عميق لتعود سيارتك كأنها جديدة.',
+        includes: ['كل ما في الغسيل الكامل', 'تنظيف المقاعد والموكيت بالشامبو', 'تنظيف عميق للبلاستيك والزوايا', 'إزالة الشوائب من الجنوط', 'لمسة نهائية لامعة وتعطير المقصورة'],
+        alt: 'سيارة رياضية بنفسجية بعد التلميع',
+      },
     ],
   },
 
@@ -308,14 +328,14 @@ const ar = {
     h1: 'ثلاثة التزامات.',
     h2: 'ومعيار واحد.',
     cards: [
-      { eyebrow: '01 / الباقات', heading: 'باقات واضحة', sub: 'من الغسيل السريع إلى التلميع الكامل', text: 'اختر الباقة المناسبة لسيارتك وميزانيتك. السعر محدد قبل البدء، بلا مفاجآت في النهاية.' },
+      { eyebrow: '01 / الباقات', heading: 'باقات واضحة', sub: 'باقتان بسعرين ثابتين', text: 'غسيل كامل بـ 150 درهم أو تلميع شامل بـ 300 درهم. السعر محدد قبل البدء، بلا مفاجآت في النهاية.' },
       { eyebrow: '02 / الغسيل', heading: 'غسيل باحترافية', sub: 'رغوة نشطة، شطف، لمعان', text: 'غسيل أولي، رغوة نشطة، غسيل يدوي بطريقة الدلوين وتجفيف بالمايكروفايبر. طريقة تحافظ على طلاء سيارتك.' },
       { eyebrow: '03 / الحجز', heading: 'احجز في 30 ثانية', sub: 'في المنزل أو في العمل', text: 'اختر اليوم والعنوان: المنزل، موقف المكتب أو الإقامة. نصل في الموعد، وتواصل أنت يومك.' },
     ],
     shuffler: [
-      { tag: 'سريع', label: 'غسيل خارجي كامل', meta: '45 د' },
-      { tag: 'داخلي', label: 'شفط، مقاعد وبلاستيك', meta: '60 د' },
-      { tag: 'بريميوم', label: 'داخلي + خارجي + شمع', meta: '2 س' },
+      { tag: 'غسيل كامل', label: 'داخلي + خارجي', meta: '150 درهم' },
+      { tag: 'تلميع شامل', label: 'تنظيف عميق + لمسة نهائية', meta: '300 درهم' },
+      { tag: '7/7', label: 'في المنزل أو في العمل', meta: 'في منزلك' },
     ],
     wash: {
       header: 'الغسيل جارٍ',
@@ -357,7 +377,7 @@ const ar = {
     items: [
       { n: '01', title: 'التوفر', target: 7, suffix: '/7', label: 'أيام في الأسبوع', desc: 'أيام الأسبوع أو العطل: نأتي إليك في الوقت الذي يناسبك.' },
       { n: '02', title: 'التنقل', target: 100, suffix: '%', label: 'في منزلك', desc: 'نأتي إليك بكل المعدات. لا وقت ضائع في محطات الغسيل.' },
-      { n: '03', title: 'السرعة', target: 45, suffix: 'د', label: 'الباقة السريعة', desc: 'غسيل خارجي كامل في حوالي 45 دقيقة، وأنت في العمل أو في البيت.' },
+      { n: '03', title: 'سعر ثابت', target: 150, suffix: 'درهم', label: 'الغسيل الكامل', desc: 'داخل وخارج السيارة، في منزلك، بسعر معروف مسبقًا. التلميع الشامل بـ 300 درهم.' },
     ],
   },
 
@@ -376,7 +396,7 @@ const ar = {
 
   gear: {
     eyebrow: 'معداتنا',
-    items: ['خزان ماء مستقل', 'مولد كهربائي صامت', 'جهاز تنظيف بالبخار', 'شامبو متعادل الحموضة', 'مايكروفايبر عالي الجودة', 'شمع وسيراميك', 'جهاز حقن وشفط', 'آلة تلميع مدارية'],
+    items: ['خزان ماء مستقل', 'مولد كهربائي صامت', 'جهاز تنظيف بالبخار', 'شامبو متعادل الحموضة', 'مايكروفايبر عالي الجودة', 'شمع اللمسة النهائية', 'جهاز حقن وشفط', 'مكنسة احترافية'],
   },
 
   offers: {
@@ -386,7 +406,7 @@ const ar = {
     onQuote: 'حسب الطلب',
     cta: 'اعرف المزيد',
     items: [
-      { title: 'اشتراك شهري', lines: ['غسلتان خارجيتان في الشهر', 'تنظيف داخلي واحد', 'أولوية في الحجز', 'سعر تفضيلي'] },
+      { title: 'اشتراك شهري', lines: ['غسيل كامل بشكل منتظم', 'يوم وساعة ثابتان', 'أولوية في الحجز', 'سعر تفضيلي'] },
       { title: 'الشركات والأساطيل', lines: ['سيارات الشركات', 'الغسيل في موقفكم', 'جدول حسب الطلب', 'فوترة شهرية'] },
     ],
     shop: {
@@ -451,7 +471,7 @@ const ar = {
 
   footer: {
     aboutTitle: 'من نحن',
-    about: 'غسيل وتلميع السيارات في منزلك. وحدتنا المتنقلة، المستقلة بالماء والكهرباء، تأتي إليك 7 أيام في الأسبوع: خارجي، داخلي، صقل وحماية سيراميك.',
+    about: 'غسيل وتلميع السيارات في منزلك. وحدتنا المتنقلة، المستقلة بالماء والكهرباء، تأتي إليك 7 أيام في الأسبوع: غسيل كامل بـ 150 درهم وتلميع شامل بـ 300 درهم.',
     services: 'الخدمات',
     quick: 'روابط سريعة',
     contact: 'اتصل بنا',

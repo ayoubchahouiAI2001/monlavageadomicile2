@@ -11,12 +11,11 @@ import {
   ArrowRight,
   ArrowUp,
   CheckCircle2,
-  Timer,
+  Tag,
   Car,
   SprayCan,
   Sparkles,
   Shield,
-  Armchair,
   Gem,
   BadgeCheck,
   Building2,
@@ -28,7 +27,6 @@ import {
   Wind,
   FlaskConical,
   Disc3,
-  Lightbulb,
   Crown,
   Store,
   PhoneCall,
@@ -59,14 +57,7 @@ const U = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format
 const IMG = {
   hero: U('1520340356584-f9917d1eea6f', 2400),
   welcome: U('1597007066704-67bf2068d5b2', 1200),
-  services: [
-    U('1552930294-6b595f4c2974', 900),
-    U('1605437241278-c1806d14a4d9', 900),
-    U('1619405399517-d7fce0f13302', 900),
-    U('1601362840469-51e4d8d58785', 900),
-    U('1626668893632-6f3a4466d22f', 900),
-    U('1610647752706-3bb12232b3ab', 900),
-  ],
+  services: [U('1552930294-6b595f4c2974', 1200), U('1619405399517-d7fce0f13302', 1200)],
   steps: [
     U('1512941937669-90a1b58e7e9c', 1200),
     U('1607860108855-64acf2078ed9', 1200),
@@ -75,9 +66,9 @@ const IMG = {
   emergency: U('1609521263047-f8f205293f24', 1600),
 }
 
-const SERVICE_ICONS = [SprayCan, Armchair, Sparkles, Disc3, Shield, Lightbulb]
+const SERVICE_ICONS = [SprayCan, Sparkles]
 const WHY_ICONS = [Gem, BadgeCheck, Building2, Receipt, MousePointerClick, Gift]
-const GEAR_ICONS = [Droplets, Zap, Wind, FlaskConical, Sparkles, Shield, SprayCan, Disc3]
+const GEAR_ICONS = [Droplets, Zap, Wind, FlaskConical, Sparkles, Shield, SprayCan, Wind]
 
 /* ----------------------------------------------------------------
    Quote modal context
@@ -244,7 +235,10 @@ function Navbar() {
                             <span className="h-8 w-8 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center group-hover:bg-primary transition">
                               <Icon className="h-4 w-4 text-primary group-hover:text-deep" />
                             </span>
-                            {s.title}
+                            <span className="flex-1">{s.title}</span>
+                            <span className="font-mono text-xs text-primary" dir="auto">
+                              {s.price} {t.services.currency}
+                            </span>
                           </button>
                         )
                       })}
@@ -538,32 +532,60 @@ function ServicesTiles() {
           <p className="text-white/55 max-w-xl mx-auto mt-6 text-base leading-relaxed">{sv.intro}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {sv.items.map((s, i) => {
             const Icon = SERVICE_ICONS[i]
+            const featured = i === 1
             return (
-              <button
+              <article
                 key={i}
-                onClick={() => openQuote(i)}
-                className="svc-tile group relative text-start rounded-5xl overflow-hidden aspect-[4/5] sm:aspect-[5/6] bg-graphite border border-white/10 hover:border-primary/60 transition-colors duration-500"
+                className={`svc-tile group relative flex flex-col rounded-5xl overflow-hidden border transition-colors duration-500 ${
+                  featured ? 'bg-graphite-2 border-primary/60 shadow-2xl shadow-primary/10' : 'bg-graphite border-white/10 hover:border-primary/40'
+                }`}
               >
-                <img src={IMG.services[i]} alt={s.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/50 to-deep/10" />
-                <div className="absolute top-5 inset-x-5 flex items-start justify-between">
-                  <span className="h-11 w-11 rounded-2xl bg-deep/60 backdrop-blur-md border border-white/15 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-500">
-                    <Icon className="h-5 w-5 text-primary group-hover:text-deep" />
-                  </span>
-                  <span className="font-mono text-[10px] text-white/50 uppercase tracking-widest">{String(i + 1).padStart(2, '0')}</span>
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <img src={IMG.services[i]} alt={s.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-graphite via-deep/20 to-transparent" />
+                  <div className="absolute top-5 inset-x-5 flex items-start justify-between">
+                    <span className="h-11 w-11 rounded-2xl bg-deep/60 backdrop-blur-md border border-white/15 flex items-center justify-center">
+                      <Icon className="h-5 w-5 text-primary" />
+                    </span>
+                    {featured && (
+                      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-deep bg-primary px-3 py-1.5 rounded-full shadow-lg">{sv.popular}</span>
+                    )}
+                  </div>
                 </div>
-                <div className="absolute bottom-0 inset-x-0 p-6 sm:p-7">
-                  <h3 className="font-display font-bold text-2xl sm:text-[1.7rem] leading-tight">{s.title}</h3>
-                  <p className="text-white/65 text-sm leading-relaxed mt-2">{s.text}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+
+                <div className="flex flex-col flex-1 p-7 sm:p-9 pt-2 sm:pt-3">
+                  <div className="flex items-end justify-between gap-4 flex-wrap">
+                    <h3 className="font-display font-bold text-3xl sm:text-4xl leading-tight">{s.title}</h3>
+                    <p className="flex items-baseline gap-2 text-primary">
+                      <span className="font-display font-extrabold text-5xl sm:text-6xl leading-none tabular-nums" dir="ltr">{s.price}</span>
+                      <span className="font-serif italic text-2xl sm:text-3xl">{sv.currency}</span>
+                    </p>
+                  </div>
+                  <p className="text-white/65 text-[15px] leading-relaxed mt-4">{s.text}</p>
+
+                  <ul className="mt-7 space-y-3 border-t border-white/10 pt-7">
+                    {s.includes.map((line, j) => (
+                      <li key={j} className="flex items-start gap-3 text-white/80 text-[15px]">
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    onClick={() => openQuote(i)}
+                    className={`mt-9 magnetic-btn inline-flex items-center justify-center gap-2 font-bold px-7 py-4 rounded-full w-full transition-colors ${
+                      featured ? 'bg-primary text-deep shadow-xl shadow-primary/30' : 'border border-primary/60 text-primary hover:bg-primary hover:text-deep'
+                    }`}
+                  >
                     {sv.quote}
-                    <ArrowUpRight className="h-3.5 w-3.5 flip-rtl transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
+                    <ArrowRight className="h-4 w-4 flip-rtl" />
+                  </button>
                 </div>
-              </button>
+              </article>
             )
           })}
         </div>
@@ -610,7 +632,7 @@ function FormulaShuffler() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-widest text-primary-dark bg-primary/15 px-2 py-1 rounded-full">{item.tag}</span>
               <span className="font-mono text-xs text-muted inline-flex items-center gap-1">
-                <Timer className="h-3 w-3" />
+                <Tag className="h-3 w-3" />
                 {item.meta}
               </span>
             </div>
@@ -1394,7 +1416,7 @@ function QuoteForm({ initialService = '', compact = false }) {
               </option>
               {t.services.items.map((s, i) => (
                 <option key={i} value={String(i)}>
-                  {s.title}
+                  {s.title} · {s.price} {t.services.currency}
                 </option>
               ))}
             </select>
