@@ -4,9 +4,9 @@
 ---------------------------------------------------------------- */
 export const BRAND = 'monlavageadomicile'
 export const DOMAIN = 'monlavageadomicile.com'
-export const PHONE_DISPLAY = '+212 6 00 00 00 00' // TODO: real number
-export const PHONE_TEL = '+212600000000' // TODO: real number
-export const WHATSAPP_URL = 'https://wa.me/212600000000' // TODO: real WhatsApp number
+export const PHONE_DISPLAY = '+212 6 59 13 29 05'
+export const PHONE_TEL = '+212659132905'
+export const WHATSAPP_URL = 'https://wa.me/212659132905'
 export const EMAIL = 'contact@monlavageadomicile.com' // TODO: real email
 export const INSTAGRAM_URL = 'https://instagram.com/' // TODO: real Instagram
 export const FACEBOOK_URL = 'https://facebook.com/' // TODO: real Facebook
