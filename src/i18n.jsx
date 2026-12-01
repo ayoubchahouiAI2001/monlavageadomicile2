@@ -1,16 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
-/* ----------------------------------------------------------------
-   Business constants — PLACEHOLDERS, replace with real values
----------------------------------------------------------------- */
-export const BRAND = 'monlavageadomicile'
-export const DOMAIN = 'monlavageadomicile.com'
-export const PHONE_DISPLAY = '+212 6 00 00 00 00' // TODO: real number
-export const PHONE_TEL = '+212600000000' // TODO: real number
-export const WHATSAPP_URL = 'https://wa.me/212600000000' // TODO: real WhatsApp number
-export const EMAIL = 'contact@monlavageadomicile.com' // TODO: real email
-export const INSTAGRAM_URL = 'https://instagram.com/' // TODO: real Instagram
-export const FACEBOOK_URL = 'https://facebook.com/' // TODO: real Facebook
+export { BRAND, DOMAIN, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, EMAIL, INSTAGRAM_URL, FACEBOOK_URL } from './business.js'
 
 /* ----------------------------------------------------------------
    Copy — French (default) + Arabic (RTL)
@@ -29,6 +19,20 @@ const fr = {
   menuOpen: 'Ouvrir le menu',
   menuClose: 'Fermer le menu',
   chat: 'Discutez avec nous',
+  chatbot: {
+    open: 'Discuter avec l’assistant',
+    title: 'Assistant',
+    status: 'En ligne · répond en quelques secondes',
+    greeting: 'Bonjour 👋 Je suis l’assistant de monlavageadomicile. Posez-moi vos questions sur nos formules, nos prix ou la réservation.',
+    suggestions: ['Quels sont vos prix ?', 'Quelle est la différence entre les deux formules ?', 'Comment réserver ?'],
+    placeholder: 'Écrivez votre message…',
+    send: 'Envoyer',
+    close: 'Fermer',
+    book: 'Réserver',
+    whatsapp: 'WhatsApp',
+    error: 'Désolé, l’assistant est indisponible pour le moment. Écrivez-nous sur WhatsApp, nous répondons vite.',
+    disclaimer: 'Assistant IA · peut faire des erreurs. Les prix et créneaux sont confirmés par notre équipe.',
+  },
 
   hero: {
     line1: 'Votre voiture,',
@@ -268,6 +272,20 @@ const ar = {
   menuOpen: 'فتح القائمة',
   menuClose: 'إغلاق القائمة',
   chat: 'تحدث معنا',
+  chatbot: {
+    open: 'تحدث مع المساعد',
+    title: 'المساعد',
+    status: 'متصل · يرد في ثوانٍ',
+    greeting: 'مرحبًا 👋 أنا مساعد monlavageadomicile. اسألني عن باقاتنا وأسعارنا أو طريقة الحجز.',
+    suggestions: ['ما هي أسعاركم؟', 'ما الفرق بين الباقتين؟', 'كيف أحجز؟'],
+    placeholder: 'اكتب رسالتك…',
+    send: 'إرسال',
+    close: 'إغلاق',
+    book: 'احجز',
+    whatsapp: 'واتساب',
+    error: 'عذرًا، المساعد غير متاح حاليًا. راسلنا على واتساب، نرد بسرعة.',
+    disclaimer: 'مساعد ذكاء اصطناعي · قد يخطئ. يؤكد فريقنا الأسعار والمواعيد.',
+  },
 
   hero: {
     line1: 'سيارتك،',

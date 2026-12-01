@@ -1584,21 +1584,211 @@ function ContactSection() {
 }
 
 /* ----------------------------------------------------------------
-   Floating chat button
+   AI chat assistant (calls /api/chat, streams the reply)
 ---------------------------------------------------------------- */
-function FloatingChat() {
-  const { t } = useLang()
+function ChatWidget() {
+  const { t, lang } = useLang()
+  const { openQuote } = useQuote()
+  const c = t.chatbot
+  const [open, setOpen] = useState(false)
+  const [messages, setMessages] = useState([]) // {role, content, error?}
+  const [input, setInput] = useState('')
+  const [busy, setBusy] = useState(false)
+  const listRef = useRef(null)
+  const inputRef = useRef(null)
+  const abortRef = useRef(null)
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' })
+  }, [messages, busy])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    setTimeout(() => inputRef.current?.focus(), 250)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  useEffect(() => () => abortRef.current?.abort(), [])
+
+  const send = async (text) => {
+    const content = text.trim()
+    if (!content || busy) return
+    const history = [...messages.filter((m) => !m.error), { role: 'user', content }]
+    setMessages([...messages, { role: 'user', content }])
+    setInput('')
+    setBusy(true)
+    const ctrl = new AbortController()
+    abortRef.current = ctrl
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lang, messages: history.map(({ role, content }) => ({ role, content })) }),
+        signal: ctrl.signal,
+      })
+      if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`)
+      const reader = res.body.getReader()
+      const decoder = new TextDecoder()
+      let reply = ''
+      setMessages((m) => [...m, { role: 'assistant', content: '' }])
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        reply += decoder.decode(value, { stream: true })
+        setMessages((m) => [...m.slice(0, -1), { role: 'assistant', content: reply }])
+      }
+      if (!reply.trim()) throw new Error('empty')
+    } catch (err) {
+      if (err.name === 'AbortError') return
+      setMessages((m) => {
+        const base = m[m.length - 1]?.role === 'assistant' && !m[m.length - 1].content ? m.slice(0, -1) : m
+        return [...base, { role: 'assistant', content: c.error, error: true }]
+      })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const waiting = busy && messages[messages.length - 1]?.role === 'user'
+
   return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group fixed bottom-5 end-5 z-50 flex items-center gap-2 bg-primary text-deep rounded-full shadow-2xl shadow-primary/40 ring-pulse ps-4 pe-4 py-3.5 hover:pe-5 transition-all"
-      aria-label={t.chat}
-    >
-      <MessageCircle className="h-5 w-5" strokeWidth={2.4} />
-      <span className="max-w-0 overflow-hidden whitespace-nowrap font-semibold text-sm group-hover:max-w-[12rem] transition-all duration-500">{t.chat}</span>
-    </a>
+    <>
+      {/* Panel */}
+      <div
+        className={`fixed z-[65] bottom-24 end-4 sm:end-5 w-[min(390px,calc(100vw-2rem))] h-[min(600px,calc(100dvh-8rem))] flex flex-col rounded-4xl overflow-hidden bg-surface shadow-2xl shadow-black/40 border border-divider origin-bottom-right rtl:origin-bottom-left transition-all duration-300 ${
+          open ? 'opacity-100 scale-100 pointer-events-auto' : 'opacity-0 scale-95 translate-y-3 pointer-events-none'
+        }`}
+        role="dialog"
+        aria-label={c.title}
+        aria-hidden={!open}
+      >
+        <div className="bg-deep text-white px-5 py-4 flex items-center gap-3">
+          <span className="relative h-10 w-10 rounded-2xl bg-primary flex items-center justify-center shrink-0">
+            <Sparkles className="h-5 w-5 text-deep" />
+            <span className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full bg-emerald-400 border-2 border-deep" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-display font-bold leading-tight">
+              {c.title} <span dir="ltr" className="text-primary">{BRAND}</span>
+            </p>
+            <p className="text-white/55 text-xs truncate">{c.status}</p>
+          </div>
+          <button onClick={() => setOpen(false)} className="h-9 w-9 rounded-full bg-white/10 hover:bg-primary hover:text-deep flex items-center justify-center transition" aria-label={c.close}>
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-5 space-y-3 bg-background">
+          <Bubble role="assistant">{c.greeting}</Bubble>
+          {messages.map((m, i) =>
+            m.content ? (
+              <Bubble key={i} role={m.role} error={m.error}>
+                {m.content}
+                {m.error && (
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-1.5 font-semibold text-primary-dark">
+                    <MessageCircle className="h-4 w-4" />
+                    {c.whatsapp}
+                  </a>
+                )}
+              </Bubble>
+            ) : null
+          )}
+          {waiting && (
+            <div className="flex">
+              <span className="bg-white border border-divider rounded-2xl rounded-ss-md px-4 py-3 flex gap-1">
+                {[0, 1, 2].map((d) => (
+                  <span key={d} className="h-1.5 w-1.5 rounded-full bg-muted animate-bounce" style={{ animationDelay: `${d * 0.15}s` }} />
+                ))}
+              </span>
+            </div>
+          )}
+          {messages.length === 0 && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {c.suggestions.map((sug) => (
+                <button key={sug} onClick={() => send(sug)} className="text-sm border border-primary/50 text-ink bg-white hover:bg-primary hover:border-primary rounded-full px-3.5 py-1.5 transition">
+                  {sug}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="border-t border-divider bg-surface px-3 pt-3 pb-2">
+          <div className="flex gap-2 mb-2">
+            <button
+              onClick={() => {
+                setOpen(false)
+                openQuote()
+              }}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 bg-primary text-deep text-sm font-bold rounded-full py-2 hover:brightness-95 transition"
+            >
+              <FileText className="h-4 w-4" />
+              {c.book}
+            </button>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-1.5 border border-divider text-ink text-sm font-semibold rounded-full py-2 hover:border-primary transition">
+              <MessageCircle className="h-4 w-4 text-primary-dark" />
+              {c.whatsapp}
+            </a>
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              send(input)
+            }}
+            className="flex items-end gap-2"
+          >
+            <textarea
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value.slice(0, 1500))}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault()
+                  send(input)
+                }
+              }}
+              rows={1}
+              dir="auto"
+              placeholder={c.placeholder}
+              className="flex-1 resize-none max-h-28 bg-background border border-divider rounded-2xl px-4 py-2.5 text-[15px] text-ink placeholder-muted/70 outline-none focus:border-primary focus:ring-4 focus:ring-primary/20"
+            />
+            <button type="submit" disabled={busy || !input.trim()} className="h-11 w-11 shrink-0 rounded-full bg-deep text-primary flex items-center justify-center disabled:opacity-40 transition" aria-label={c.send}>
+              <ArrowUp className="h-5 w-5" />
+            </button>
+          </form>
+          <p className="text-[10px] text-muted text-center mt-2 leading-tight">{c.disclaimer}</p>
+        </div>
+      </div>
+
+      {/* Launcher */}
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="group fixed bottom-5 end-5 z-[66] flex items-center gap-2 bg-primary text-deep rounded-full shadow-2xl shadow-primary/40 ring-pulse ps-4 pe-4 py-3.5 transition-all"
+        aria-label={open ? c.close : c.open}
+        aria-expanded={open}
+      >
+        {open ? <X className="h-5 w-5" strokeWidth={2.4} /> : <MessageCircle className="h-5 w-5" strokeWidth={2.4} />}
+        {!open && <span className="max-w-0 overflow-hidden whitespace-nowrap font-semibold text-sm group-hover:max-w-[14rem] transition-all duration-500">{c.open}</span>}
+      </button>
+    </>
+  )
+}
+
+function Bubble({ role, error, children }) {
+  const mine = role === 'user'
+  return (
+    <div className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
+      <div
+        dir="auto"
+        className={`max-w-[85%] whitespace-pre-wrap text-[15px] leading-relaxed px-4 py-2.5 rounded-2xl ${
+          mine ? 'bg-deep text-white rounded-se-md' : error ? 'bg-primary/10 border border-primary/30 text-ink rounded-ss-md' : 'bg-white border border-divider text-ink rounded-ss-md'
+        }`}
+      >
+        {children}
+      </div>
+    </div>
   )
 }
 
@@ -1745,7 +1935,7 @@ export default function App() {
           <ContactSection />
         </main>
         <Footer />
-        <FloatingChat />
+        <ChatWidget />
         <QuoteModal open={quote.open} service={quote.service} onClose={closeQuote} />
       </div>
     </QuoteCtx.Provider>
